@@ -1,0 +1,185 @@
+/* =========================================
+   ANIMATIONS: buttons, pages, cards, dialogs, welcome screen
+   Imported after the page styles (App.jsx) so it can refine them.
+========================================= */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(22px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(26px) scale(0.95); } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+  to { transform: none; }
+}
+@keyframes badge-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes added-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-2deg); } 100% { transform: scale(1); } }
+@keyframes badge-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- Every button: smooth, springy ---------- */
+button, .primary-button, .secondary-button, .side-link, .store-tab,
+.social-button, .cart-summary, .payment-option, .food-card, .order-card {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease,
+    background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, filter 0.25s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(41, 213, 243, 0.38);
+  filter: brightness(1.07);
+}
+.secondary-button:hover:not(:disabled), .social-button:hover:not(:disabled), .cart-summary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.store-tab:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+.side-link:hover { transform: translateX(5px); }
+.payment-option:hover { transform: translateY(-2px); }
+.food-card:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(0, 0, 0, 0.3); }
+.food-card .food-photo { transition: transform 0.55s ease; }
+.food-card:hover .food-photo { transform: scale(1.08); }
+.close-button:hover { transform: rotate(90deg) scale(1.1); }
+
+/* Pressed: squish */
+.primary-button:active:not(:disabled), .secondary-button:active:not(:disabled), .social-button:active:not(:disabled),
+.store-tab:active, .side-link:active, .payment-option:active, .cart-summary:active, .menu-button:active,
+.chat-quick button:active, .theme-switch button:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+.quantity-control button:active { transform: scale(0.8); transition-duration: 0.08s; }
+
+.store-tab.active { box-shadow: 0 0 0 3px rgba(41, 213, 243, 0.25); }
+.side-link.active { box-shadow: inset 4px 0 0 var(--cyan); }
+
+/* Add to cart feedback */
+.add-button.added { animation: added-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(110deg, #0f9d6b, #44e9aa) !important; }
+.side-badge { animation: badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Ripple (see hooks/useRipple.js) */
+.ripple-host { overflow: hidden; }
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+  transform: scale(0);
+  animation: ripple 0.65s ease-out forwards;
+  pointer-events: none;
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Page and card entrances ---------- */
+.page-enter { animation: page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.content { animation: fade-in 0.7s ease backwards; }
+.food-card, .order-card, .store-tab, .cart-item {
+  animation: card-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.ewallet-box, .payment-box { animation: rise-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+@media (min-width: 961px) {
+  .sidebar { animation: slide-left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .side-link { animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .sidebar-nav .side-link:nth-child(1) { animation-delay: 0.25s; }
+  .sidebar-nav .side-link:nth-child(2) { animation-delay: 0.33s; }
+  .sidebar-nav .side-link:nth-child(3) { animation-delay: 0.41s; }
+  .sidebar-nav .side-link:nth-child(4) { animation-delay: 0.49s; }
+}
+
+/* ---------- Dialogs and chat ---------- */
+.overlay { animation: fade-in 0.25s ease both; }
+.settings-card, .receipt-card { animation: pop-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.bubble { animation: bubble-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; transform-origin: bottom left; }
+.bubble.user { transform-origin: bottom right; }
+
+/* ---------- Login -> dashboard welcome transition ---------- */
+.auth-screen.leaving .auth-card {
+  opacity: 0;
+  transform: scale(0.9) translateY(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 38%, rgba(41, 213, 243, 0.2), transparent 55%), var(--bg);
+  clip-path: circle(0 at var(--cx, 50%) var(--cy, 50%));
+  animation: reveal 0.75s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+
+@keyframes reveal { to { clip-path: circle(150vmax at var(--cx, 50%) var(--cy, 50%)); } }
+@keyframes logo-in { from { opacity: 0; transform: scale(0.3) rotate(-120deg); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(41, 213, 243, 0.55); } 100% { box-shadow: 0 0 0 36px rgba(41, 213, 243, 0); } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.welcome-logo {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  animation: logo-in 0.7s 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards, ring 1.6s 1s ease-out infinite;
+}
+.welcome-logo img { width: 78%; height: 78%; object-fit: contain; }
+.welcome-screen h2 { margin: 6px 0 0; font-size: clamp(40px, 8vw, 66px); animation: rise-in 0.6s 0.65s backwards; }
+.welcome-screen p { margin: 0; animation: rise-in 0.6s 0.8s backwards; }
+.welcome-bar {
+  width: min(280px, 70vw);
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--panel-3);
+  animation: rise-in 0.5s 0.9s backwards;
+}
+.welcome-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #12a5c9, #30d9f1);
+  transform-origin: left;
+  animation: fill 1.05s 0.85s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ---------- Payment animation ---------- */
+.success-check circle {
+  fill: none; stroke: var(--green); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151;
+  animation: draw 0.6s ease forwards;
+}
+.success-check path {
+  fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw 0.4s 0.5s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen { clip-path: none; }
+  .welcome-bar i { transform: none; }
+  .success-check circle, .success-check path { stroke-dashoffset: 0; }
+}

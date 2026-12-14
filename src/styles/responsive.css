@@ -1,0 +1,200 @@
+/* =========================================
+   RESPONSIVE LAYER
+   Imported LAST (see App.jsx) so it wins over page styles.
+   Breakpoints: 1920+ / 1180 / 960 (drawer) / 768 / 600 / 480 / 340
+========================================= */
+
+/* ---------- Safety rules for every device ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, svg { max-width: 100%; }
+.content, .main-content, .orders-page, .support-page,
+.delivery-panel, .cart-panel, .food-card, .order-card { min-width: 0; }
+h1, h2, h3 { overflow-wrap: anywhere; }
+
+/* Fluid headings (no fixed pixel jumps) */
+.section-heading h2,
+.orders-page .section-heading h2,
+.delivery-panel h2,
+.cart-panel h2,
+.modal-heading h2 { font-size: clamp(30px, 4vw, 43px); }
+.page-heading h1 { font-size: clamp(34px, 6vw, 50px); }
+
+/* Modern phones: use the *visible* viewport height (address bar aware) */
+@supports (height: 100dvh) {
+  .app-shell, .auth-screen, #root { min-height: 100dvh; }
+  .sidebar { height: 100dvh; }
+  .chat-card { height: min(68dvh, 640px); }
+}
+
+/* ---------- Large monitors / TV ---------- */
+@media (min-width: 1920px) {
+  :root { --font-body: 19px; }
+  .main-content { max-width: 1700px; }
+}
+
+/* ---------- Small laptops: slimmer sidebar ---------- */
+@media (max-width: 1180px) {
+  .app-shell { grid-template-columns: 244px minmax(0, 1fr); }
+  .sidebar { padding: 22px 14px; }
+  .side-link { padding: 10px 12px; font-size: 15px; }
+  .main-content { padding-inline: clamp(18px, 3vw, 40px); }
+  .welcome-row { flex-wrap: wrap; }
+}
+
+/* ---------- Tablet: sidebar becomes a drawer (960 handled in layout.css) ---------- */
+@media (max-width: 960px) {
+  .mobile-bar { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .sidebar {
+    padding-top: calc(22px + env(safe-area-inset-top));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .main-content {
+    padding: 26px max(22px, env(safe-area-inset-right)) 60px max(22px, env(safe-area-inset-left));
+  }
+  .welcome-row { align-items: flex-start; flex-direction: column; }
+  .cart-summary { width: 100%; }
+  .auth-layout { max-width: 640px; }
+}
+
+/* ---------- Tablet portrait ---------- */
+@media (max-width: 768px) {
+  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .order-card-details { grid-template-columns: 1fr; gap: 14px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .menu-filters { flex-direction: column; }
+  .category-select { width: 100%; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-field { grid-column: auto; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .main-content { padding: 20px max(14px, env(safe-area-inset-right)) 48px max(14px, env(safe-area-inset-left)); }
+
+  /* Login: keep the theme switch clear of the form */
+  .auth-screen { padding: 68px 14px 24px; }
+  .auth-theme { top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 170px; }
+  .auth-hero { min-height: 0; }
+  .hero-copy { padding: 28px 0 18px; }
+  .hero-copy p { font-size: 17px; line-height: 1.7; }
+
+  /* Dialogs fill the screen and scroll */
+  .overlay { align-items: flex-start; padding: 10px; }
+  .settings-card, .receipt-card { max-height: none; border-radius: 16px; padding: 18px 14px; }
+  .receipt-actions { flex-direction: column; }
+  .receipt-details { grid-template-columns: 1fr; }
+
+  /* Checkout / cart */
+  .delivery-panel, .cart-panel, .orders-page { padding: 18px 14px; border-radius: 14px; }
+  .cart-item { grid-template-columns: 52px minmax(0, 1fr); }
+  .cart-item-emoji { width: 52px; height: 52px; font-size: 28px; }
+  .cart-item > strong { grid-column: 2; }
+  .place-order-button, .auth-submit { min-height: 56px; }
+
+  /* Chat */
+  .chat-card { min-height: 420px; border-radius: 14px; }
+  .bubble { max-width: 88%; font-size: 15px; }
+  .chat-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chat-quick button { flex: 0 0 auto; }
+  .chat-form .primary-button { min-height: 53px; padding-inline: 16px; }
+}
+
+/* ---------- Small phones: compact 2-column menu ---------- */
+@media (max-width: 480px) {
+  :root { --font-body: 16px; }
+
+  .store-tab { min-height: 64px; padding: 10px 12px; gap: 8px; font-size: 14px; }
+  .store-tab-icon { font-size: 26px; }
+  .store-arrow { display: none; }
+
+  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .food-image-wrap { height: 130px; }
+  .food-emoji { font-size: 58px; }
+  .availability { top: 8px; left: 8px; padding: 4px 6px; font-size: 9px; }
+  .food-card-body { padding: 12px; }
+  .food-card h3 { min-height: 0; margin: 8px 0 6px; font-size: 22px; }
+  .food-card p { display: none; }
+  .food-card-bottom { align-items: stretch; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .food-card-bottom > strong { font-size: 18px; }
+  .add-button { width: 100%; min-height: 44px; font-size: 13px; }
+
+  .page-heading { gap: 12px; }
+  .page-heading .secondary-button { width: 100%; }
+  .hero-features span { flex: 1 1 100%; }
+  .theme-switch button { font-size: 13px; }
+}
+
+/* ---------- Very small / old phones ---------- */
+@media (max-width: 340px) {
+  .food-grid, .store-grid { grid-template-columns: 1fr; }
+  .food-image-wrap { height: 180px; }
+  .auth-theme { width: 150px; }
+}
+
+/* ---------- Landscape phones (short screens) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .sidebar { gap: 14px; padding-block: 12px; }
+  .side-link { min-height: 44px; }
+  .overlay { align-items: flex-start; }
+  .chat-card { height: calc(100vh - 110px); min-height: 280px; }
+  .auth-hero { min-height: 0; }
+}
+
+/* ---------- Touch screens: no sticky hover lift ---------- */
+@media (hover: none) {
+  .primary-button:hover, .store-tab:hover, .food-card:hover { transform: none; }
+  .food-card:hover .food-photo { transform: none; }
+  button, .side-link { -webkit-tap-highlight-color: transparent; }
+}
+
+/* =========================================
+   PHONE POLISH (v2)
+========================================= */
+
+/* The slide-in menu must be readable: nearly solid on small screens */
+@media (max-width: 960px) {
+  .sidebar { background: var(--glass-strong); }
+}
+
+@media (max-width: 760px) {
+  /* My orders: cards sit directly on the page, not a box inside a box */
+  .orders-page { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .orders-page .section-heading { margin-bottom: 14px; }
+  .order-card { padding: 16px; }
+}
+
+@media (max-width: 700px) {
+  /* Login / sign up: show the form without a long scroll */
+  .auth-screen { align-items: flex-start; padding: 64px 14px 28px; }
+  .auth-layout { gap: 16px; }
+  .auth-hero { gap: 10px; min-height: 0; padding: 0; }
+  .hero-copy { padding: 4px 0 0; }
+  .hero-copy h1 { margin: 6px 0; font-size: clamp(38px, 11.5vw, 54px); }
+  .hero-copy p, .hero-features, .hero-bottom { display: none; }
+  .auth-card-logo { display: none; }
+  .auth-card { padding: 22px 18px; }
+}
+
+@media (max-width: 600px) {
+  /* Admin */
+  .admin-top { padding: 12px 14px; }
+  .admin-top-actions .theme-switch { flex: 1 1 150px; width: auto; }
+  .admin-top-actions .secondary-button, .admin-top-actions .logout-button { flex: 1 1 auto; }
+  .admin-main { padding-top: 20px; }
+  .admin-tab { gap: 6px; padding: 0 14px; font-size: 15px; }
+  .admin-fields { grid-template-columns: 1fr 1fr; }
+  .admin-fields > .field:first-child, .admin-fields > .admin-file, .admin-fields > .admin-switch { grid-column: 1 / -1; }
+  .admin-row { grid-template-columns: 1fr; }
+  .admin-thumb { width: 72px; height: 72px; }
+  .admin-actions { grid-template-columns: 1fr 1fr; }
+}
+
+/* Add-store form: one column on phones so the password boxes are readable */
+@media (max-width: 600px) {
+  .admin-fields.store-form { grid-template-columns: 1fr; }
+  .lp-brand strong { font-size: 15px; }
+  .lp-actions { gap: 8px; }
+  .lp-icon-button { width: 42px; height: 42px; }
+  .lp-signin { min-height: 42px; padding: 0 14px; font-size: 14px; }
+}

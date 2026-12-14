@@ -1,0 +1,103 @@
+/* =========================================
+   3D LOGIN BACKGROUND
+   Layers (back to front): school photo → grid floor → floating food → shade
+========================================= */
+
+.auth-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  perspective: 1200px;
+  background: var(--bg);
+}
+
+.auth-bg-scene {
+  position: absolute;
+  inset: -8%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -7deg));
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+/* The school picture (public/school.jpg) pushed back in 3D space */
+.auth-bg-photo {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--school-photo) center / cover no-repeat,
+    linear-gradient(135deg, #123456, #06101e);
+  transform: translateZ(-260px) scale(1.4);
+  animation: photo-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes photo-drift {
+  from { transform: translateZ(-260px) scale(1.4) translate3d(-1.5%, 0, 0); }
+  to   { transform: translateZ(-260px) scale(1.5) translate3d(1.5%, -1%, 0); }
+}
+
+/* Moving perspective grid "floor" */
+.auth-bg-grid {
+  position: absolute;
+  right: -60%;
+  bottom: -6%;
+  left: -60%;
+  height: 60%;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: translateZ(-120px) rotateX(72deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  animation: grid-run 5s linear infinite;
+}
+
+@keyframes grid-run {
+  to { background-position: 0 64px; }
+}
+
+/* Floating food, each at its own depth */
+.auth-floater {
+  position: absolute;
+  transform: translate3d(0, 0, var(--z, 100px));
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+  animation: floater-bob 9s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  user-select: none;
+}
+
+@keyframes floater-bob {
+  0%, 100% { transform: translate3d(0, 0, var(--z)) rotateY(0deg) rotateZ(-6deg); }
+  50%      { transform: translate3d(0, -34px, var(--z)) rotateY(180deg) rotateZ(6deg); }
+}
+
+/* Readability: darker/lighter wash from the theme (index.css) */
+.auth-bg-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--auth-overlay);
+  pointer-events: none;
+}
+
+/* The login card gently tilts with the pointer */
+.auth-layout { position: relative; z-index: 1; }
+
+.auth-card {
+  transform: perspective(1100px) rotateY(calc(var(--mx, 0) * -4deg)) rotateX(calc(var(--my, 0) * 4deg));
+  transition: transform 0.25s ease-out;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(41, 213, 243, 0.12);
+}
+
+@media (max-width: 600px) {
+  .auth-floater:nth-of-type(n + 4) { display: none; }
+  .auth-floater { font-size: 44px !important; }
+  .auth-card { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg-scene, .auth-card { transform: none; }
+  .auth-bg-photo { transform: translateZ(-260px) scale(1.4); }
+}

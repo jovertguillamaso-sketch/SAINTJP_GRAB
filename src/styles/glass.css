@@ -1,0 +1,92 @@
+/* =========================================
+   GLASS LOOK (client, store and admin dashboards)
+   Soft blurred background + frosted panels. Imported after the page styles.
+========================================= */
+
+:root {
+  --glass: rgba(14, 28, 45, 0.55);
+  --glass-strong: rgba(12, 24, 40, 0.94);
+  --glass-soft: rgba(22, 40, 62, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.3);
+  --glass-wash: linear-gradient(160deg, rgba(6, 16, 30, 0.8), rgba(6, 16, 30, 0.56) 45%, rgba(6, 16, 30, 0.84));
+  --glass-blur: 18px;
+  --input-glass: rgba(8, 22, 38, 0.55);
+  --orb-1: rgba(41, 213, 243, 0.34);
+  --orb-2: rgba(122, 92, 255, 0.3);
+  --orb-3: rgba(68, 233, 170, 0.2);
+}
+
+:root[data-theme="light"] {
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+  --glass-soft: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(110, 140, 180, 0.3);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 18px 46px rgba(30, 60, 100, 0.14);
+  --glass-wash: linear-gradient(160deg, rgba(238, 243, 249, 0.84), rgba(238, 243, 249, 0.6) 50%, rgba(226, 238, 250, 0.86));
+  --input-glass: rgba(255, 255, 255, 0.72);
+  --orb-1: rgba(10, 127, 153, 0.22);
+  --orb-2: rgba(122, 92, 255, 0.18);
+  --orb-3: rgba(15, 138, 95, 0.16);
+}
+
+/* ---------- The background layer ---------- */
+/* z-index -1 = behind everything inside .app-shell / .admin-page (they form the stacking context) */
+.glass-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.glass-bg::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  background: url("/school.jpg") center / cover no-repeat;
+  filter: blur(28px) saturate(1.25);
+  opacity: 0.6;
+}
+.glass-bg::after { content: ""; position: absolute; inset: 0; background: var(--glass-wash); }
+
+.orb { position: absolute; z-index: 1; border-radius: 50%; filter: blur(70px); animation: orb-float 22s ease-in-out infinite alternate; }
+.orb-a { top: -12vmax; left: -12vmax; width: 46vmax; height: 46vmax; background: var(--orb-1); }
+.orb-b { top: 20vh; right: -14vmax; width: 40vmax; height: 40vmax; background: var(--orb-2); animation-delay: -8s; }
+.orb-c { bottom: -18vmax; left: 25vw; width: 36vmax; height: 36vmax; background: var(--orb-3); animation-delay: -14s; }
+
+@keyframes orb-float { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); } }
+
+/* content sits above the background */
+.app-shell, .admin-page { position: relative; z-index: 1; background: transparent; }
+
+/* ---------- Frosted panels (few, large: they blur what is behind) ---------- */
+.sidebar, .mobile-bar, .delivery-panel, .cart-panel, .chat-card, .support-info, .admin-top,
+.kpi, .chart-card, .admin-add, .settings-card, .receipt-card, .processing-card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+
+.sidebar, .mobile-bar { box-shadow: var(--glass-shine); }
+.settings-card, .receipt-card, .processing-card { background: var(--glass-strong); }
+
+/* ---------- Translucent cards (many: no blur, so they stay fast on phones) ---------- */
+.food-card, .order-card, .store-tab:not(.active), .cart-summary, .payment-option:not(.active),
+.empty-state, .empty-cart, .ord-card, .admin-row, .ewallet-box, .profile-preview, .chip:not(.active) {
+  background: var(--glass-soft);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shine);
+}
+
+.field input, .field select, .field textarea, .search-input, .category-select, .chat-form input {
+  background: var(--input-glass);
+}
+
+.bubble.agent { background: var(--glass); }
+
+@media (max-width: 760px) {
+  .orb { filter: blur(50px); animation: none; }
+  :root { --glass-blur: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+
+@media print { .glass-bg { display: none; } }
